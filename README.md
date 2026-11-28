@@ -7,6 +7,7 @@
 # Peço que cada um escolha a partir de agora quais consultas quer Implementar, para dividirmos o trabalho. Põe o nome embaixo da que você quer fazer, e descreve a ideia(para não ter duplicidade)
 
 # 1 Apenas Seleção e Projeção;
+
 # 2 Apenas Seleção e Projeção;
 # 3 Junção de Duas Relações;
 # 4 Junção de Duas Relações;
