@@ -1,0 +1,61 @@
+id_modelo,nome_modelo,versao,framework,qtd,media,maxima
+36,Máquina de Vetores,1.0,Framework C,211,74.684360,99.78
+35,Regressão Logística,1.0,Framework B,222,76.318874,99.85
+33,Floresta Aleatória,1.1,Framework E,212,73.994104,99.90
+53,Árvore de Decisão,1.1,Framework E,221,74.597466,99.86
+1,Regressão Logística,2.0,Framework D,228,75.491053,99.95
+40,Árvore de Decisão,1.0,Framework D,216,74.379352,99.59
+21,Regressão Logística,1.0,Framework E,203,75.300788,99.22
+31,Vizinho Mais Próximo,1.0,Framework B,219,75.500091,99.66
+50,Regressão Logística,1.1,Framework A,213,76.424319,99.86
+8,Árvore de Decisão,2.0,Framework B,218,73.711835,99.81
+4,Rede Neural,1.0,Framework B,211,73.582227,99.92
+6,Vizinho Mais Próximo,1.1,Framework B,224,75.029643,99.98
+12,Regressão Logística,1.0,Framework C,210,73.069905,99.68
+48,Árvore de Decisão,1.0,Framework B,211,75.896445,99.95
+42,Vizinho Mais Próximo,1.1,Framework D,212,74.568443,99.51
+24,Vizinho Mais Próximo,1.0,Framework D,216,73.546806,99.66
+51,Árvore de Decisão,1.1,Framework C,212,75.610802,99.88
+59,Rede Neural,1.1,Framework E,180,74.160778,99.77
+7,Árvore de Decisão,1.0,Framework A,195,76.307744,99.70
+41,Vizinho Mais Próximo,1.1,Framework A,243,74.258477,99.73
+25,Floresta Aleatória,1.0,Framework D,217,74.320046,99.51
+45,Floresta Aleatória,1.0,Framework E,204,74.896029,99.77
+44,Rede Neural,1.1,Framework C,217,74.463963,99.83
+47,Rede Neural,1.0,Framework C,218,76.436697,99.97
+29,Floresta Aleatória,1.0,Framework A,208,73.967837,99.96
+2,Rede Neural,2.0,Framework A,205,74.039366,99.23
+23,Máquina de Vetores,1.0,Framework E,216,76.856250,99.61
+52,Máquina de Vetores,1.0,Framework D,225,74.383467,99.40
+37,Rede Neural,2.0,Framework C,220,74.363591,99.87
+32,Floresta Aleatória,2.0,Framework B,221,75.004072,99.98
+28,Vizinho Mais Próximo,2.0,Framework B,223,74.139372,99.73
+20,Regressão Logística,2.0,Framework B,207,74.165024,99.91
+9,Floresta Aleatória,2.0,Framework A,173,74.093699,99.64
+60,Máquina de Vetores,1.1,Framework D,217,75.361014,99.88
+56,Vizinho Mais Próximo,1.0,Framework A,212,73.384434,99.56
+57,Regressão Logística,1.0,Framework D,227,74.617048,99.74
+19,Regressão Logística,1.1,Framework B,203,74.341921,99.76
+30,Floresta Aleatória,2.0,Framework D,196,77.327092,99.64
+10,Floresta Aleatória,1.0,Framework C,197,76.714721,99.70
+43,Regressão Logística,1.1,Framework C,193,74.297876,99.51
+14,Árvore de Decisão,1.0,Framework E,191,76.018325,99.84
+58,Máquina de Vetores,1.1,Framework C,230,73.242348,99.56
+13,Vizinho Mais Próximo,1.1,Framework C,194,74.828351,99.76
+46,Vizinho Mais Próximo,2.0,Framework D,196,72.916378,99.61
+39,Árvore de Decisão,1.1,Framework D,196,74.516480,99.75
+3,Floresta Aleatória,2.0,Framework C,212,73.945142,99.98
+34,Máquina de Vetores,2.0,Framework D,222,74.944459,99.70
+26,Rede Neural,1.1,Framework D,168,77.424940,99.93
+16,Regressão Logística,2.0,Framework A,228,74.757412,99.83
+55,Rede Neural,1.1,Framework B,205,75.702634,99.87
+54,Rede Neural,1.1,Framework A,213,76.712582,99.66
+17,Vizinho Mais Próximo,1.0,Framework C,225,75.311200,99.95
+15,Regressão Logística,2.0,Framework E,195,75.235795,99.47
+27,Floresta Aleatória,1.1,Framework C,207,73.305266,99.82
+38,Floresta Aleatória,1.1,Framework B,208,75.377212,99.88
+11,Regressão Logística,1.0,Framework A,186,74.044247,99.55
+49,Floresta Aleatória,1.1,Framework D,193,73.176528,99.68
+22,Máquina de Vetores,2.0,Framework A,204,75.734559,99.97
+18,Vizinho Mais Próximo,2.0,Framework A,198,75.167172,99.46
+5,Vizinho Mais Próximo,2.0,Framework C,174,74.683678,99.71
