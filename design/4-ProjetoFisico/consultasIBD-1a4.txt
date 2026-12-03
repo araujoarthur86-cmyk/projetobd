@@ -1,0 +1,189 @@
+::::::::::::::::: Consulta 1 (Seleção e Projeção): Experimentos de alta acurácia:::::::::::::::::::::::::::::::::::::
+
+
+Especificação: listar o id, o horário de início e a acurácia dos experimentos com acurácia maior ou igual a 95.
+Tipo: seleção e projeção. 
+Relação: EXPERIMENTO.
+
+
+   - Versão 1 - Sem Índice:
+
+SELECT id_experimento, hora_inicio, acuracia
+FROM EXPERIMENTO
+WHERE acuracia >= 95;
+
+
+
+   - Versão 2 - Índice Simples em Acurácia:
+
+
+CREATE INDEX idx_exp_acuracia ON EXPERIMENTO (acuracia);
+
+SELECT id_experimento, hora_inicio, acuracia
+FROM EXPERIMENTO
+WHERE acuracia >= 95;
+
+DROP INDEX idx_exp_acuracia ON EXPERIMENTO;
+
+
+
+   - Versão 3 - Índice que Cobre a Consulta:
+
+
+CREATE INDEX idx_exp_acuracia_inicio ON EXPERIMENTO (acuracia, hora_inicio);
+
+SELECT id_experimento, hora_inicio, acuracia
+FROM EXPERIMENTO
+WHERE acuracia >= 95;
+
+DROP INDEX idx_exp_acuracia_inicio ON EXPERIMENTO;
+
+
+
+::::::::::::::::::::: Consulta 2 (Seleção e Projeção): Experimentos em um Período ::::::::::::::::::::::::::::::::::::::::::
+
+Especificação: listar o id, o horário de início e a acurácia dos experimentos iniciados entre 01/01/2025 e 31/03/2025.
+Tipo: seleção e projeção. 
+Relação: EXPERIMENTO.
+
+
+
+   - Versão 1 - BETWEEN:
+
+SELECT id_experimento, hora_inicio, acuracia
+FROM EXPERIMENTO
+WHERE hora_inicio BETWEEN '2025-01-01 00:00:00' AND '2025-03-31 23:59:59';
+
+
+
+
+   - Versão 2 - BETWEEN com índice em (hora_inicio, acurácia):
+
+CREATE INDEX idx_exp_inicio_acuracia ON EXPERIMENTO (hora_inicio, acuracia);
+
+SELECT id_experimento, hora_inicio, acuracia
+FROM EXPERIMENTO
+WHERE hora_inicio BETWEEN '2025-01-01 00:00:00' AND '2025-03-31 23:59:59';
+
+DROP INDEX idx_exp_inicio_acuracia ON EXPERIMENTO;
+
+
+
+
+   - Versão 3 - função sobre a coluna:
+
+SELECT id_experimento, hora_inicio, acuracia
+FROM EXPERIMENTO
+WHERE DATE(hora_inicio) BETWEEN '2025-01-01' AND '2025-03-31';
+
+
+
+
+::::::::::::::::::::::::: Consulta 3 (Junção): Resultados por Framework ::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+
+Especificação: listar o id, a acurácia e o nome e a versão do modelo dos experimentos que usaram modelos do Framework A e obtiveram acurácia maior ou igual a 90.
+Tipo: junção de duas relações. 
+Relações: EXPERIMENTO e MODELO.
+
+
+
+   - Versão 1 - JOIN explícito:
+
+SELECT e.id_experimento, e.acuracia, m.nome_modelo, m.versao
+FROM EXPERIMENTO e
+JOIN MODELO m ON e.id_modelo = m.id_modelo
+WHERE m.framework = 'Framework A' AND e.acuracia >= 90;
+
+
+
+
+   - Versão 2 - junção no WHERE:
+
+SELECT e.id_experimento, e.acuracia, m.nome_modelo, m.versao
+FROM EXPERIMENTO e, MODELO m
+WHERE e.id_modelo = m.id_modelo
+  AND m.framework = 'Framework A'
+  AND e.acuracia >= 90;
+
+
+
+
+   - Versão 3 - consulta aninhada no FROM:
+
+SELECT e.id_experimento, e.acuracia, m.nome_modelo, m.versao
+FROM EXPERIMENTO e
+JOIN (SELECT id_modelo, nome_modelo, versao
+      FROM MODELO
+      WHERE framework = 'Framework A') m ON e.id_modelo = m.id_modelo
+WHERE e.acuracia >= 90;
+
+
+
+:::::::::::::::: Consulta 4 (Junção): Experimentos de alta acurácia em datasets grandes ::::::::::::::::
+
+Especificação: listar o id, a acurácia e o id do dataset dos experimentos com acurácia maior ou igual a 99 realizados em datasets com mais de 900.000 instâncias.
+Tipo: junção de duas relações. 
+Relações: EXPERIMENTO e DATASET.
+
+
+   - Versão 1 - JOIN explícito:
+
+SELECT e.id_experimento, e.acuracia, e.id_dataset
+FROM EXPERIMENTO e
+JOIN DATASET d ON e.id_dataset = d.id_dataset
+WHERE d.quantidade_instancias > 900000 AND e.acuracia >= 99;
+
+
+
+   - Versão 2 - subconsulta com IN:
+
+SELECT e.id_experimento, e.acuracia, e.id_dataset
+FROM EXPERIMENTO e
+WHERE e.acuracia >= 99
+  AND e.id_dataset IN (SELECT d.id_dataset
+                       FROM DATASET d
+                       WHERE d.quantidade_instancias > 900000);
+
+
+
+   - Versão 3 - subconsulta correlacionada com EXISTS:
+
+SELECT e.id_experimento, e.acuracia, e.id_dataset
+FROM EXPERIMENTO e
+WHERE e.acuracia >= 99
+  AND EXISTS (SELECT 1
+              FROM DATASET d
+              WHERE d.id_dataset = e.id_dataset
+                AND d.quantidade_instancias > 900000);
+
+AMOSTRAS DOS RESULTADOS (dados reais do banco trabalhobd)
+Cada bloco mostra três linhas do resultado completo, escolhidas em ordem crescente de id_experimento. As demais linhas foram omitidas; a quantidade total retornada na análise está indicada. A ordenação e o limite foram usados somente para selecionar estas amostras, não nas medições.
+
+Consulta 1 - Experimentos com acurácia >= 95
+Total retornado: 49.728 registros.
+id_experimento | hora_inicio          | acurácia
+19             | 2024-02-28 07:00:00 | 95.23
+27             | 2024-03-21 13:21:08 | 95.55
+51             | 2025-01-26 14:55:26 | 98.18
+
+Consulta 2 - Experimentos iniciados entre 01/01/2025 e 31/03/2025
+Total retornado: 61.833 registros.
+id_experimento | hora_inicio          | acurácia
+33             | 2025-01-09 07:49:13 | 83.18
+42             | 2025-03-12 18:38:20 | 82.72
+51             | 2025-01-26 14:55:26 | 98.18
+
+Consulta 3 - Resultados de experimentos do Framework A com acurácia >= 90
+Total retornado: 20.112 registros.
+id_experimento | acurácia | nome_modelo             | versão
+43             | 90.82    | Máquina de Vetores       | 2.0
+62             | 90.41    | Árvore de Decisão        | 1.0
+114            | 94.60    | Vizinho Mais Próximo     | 1.1
+
+Consulta 4 - Experimentos com acurácia >= 99 em datasets com mais de 900.000 instâncias
+Total retornado: 1.758 registros.
+id_experimento | acurácia | id_dataset
+153            | 99.58    | 14
+613            | 99.24    | 5
+620            | 99.37    | 10
